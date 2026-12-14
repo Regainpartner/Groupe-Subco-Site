@@ -1,0 +1,431 @@
+@import "tailwindcss";
+@import "./styles/animations.css";
+@import "./styles/masks.css";
+
+@theme {
+  --breakpoint-lg: 55rem;
+}
+
+:root {
+  --primary-cta: #0b1b31;
+  --primary-cta-text: #ffffff;
+  --secondary-cta: #eef3f9;
+  --secondary-cta-text: #0b1b31;
+  --background-accent: #1d5ea9;
+
+  --background: #f5f8fc;
+  --foreground: #0b1b31;
+  --card: #ffffff;
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: var(--primary-cta);
+  --primary-foreground: var(--primary-cta-text);
+  --secondary: var(--secondary-cta);
+  --secondary-foreground: var(--secondary-cta-text);
+  --muted: #dfe9f4;
+  --muted-foreground: color-mix(in srgb, var(--foreground) 60%, transparent);
+  --accent: var(--background-accent);
+  --accent-foreground: #ffffff;
+  --deep: #061630;
+  --deep-foreground: #ffffff;
+  --destructive: #b3261e;
+  --destructive-foreground: #ffffff;
+  --border: color-mix(in srgb, var(--foreground) 14%, transparent);
+  --input: color-mix(in srgb, var(--foreground) 40%, transparent);
+  --ring: var(--primary-cta);
+
+  --sky-1: #6fa6d6;
+  --sky-2: #9cc0e2;
+  --sky-3: #d5e3f1;
+  --sky-4: #4d8dca;
+  --sky-5: #2a6fb6;
+  --sky-6: #164e93;
+  --sky-7: #0d3366;
+  --sky-haze: #015aa9;
+  --sky-about: #125ca8;
+  --sky-about-2: #3f84c4;
+  --night: #040f22;
+  --night-card: #0d1f3a;
+  --scrim: #030c1c;
+  --range-scrim: #040c1a;
+  --halo: #102442;
+  --loader-1: #1b1815;
+  --loader-2: #2c231b;
+  --shade: #ddd5c8;
+  --globe-from: #3d7cc0;
+  --globe-to: #071c3e;
+  --globe-dots: color-mix(in srgb, #e4e2de 62%, transparent);
+  --soft: color-mix(in srgb, var(--deep-foreground) 72%, transparent);
+  --hairline: color-mix(in srgb, var(--deep-foreground) 28%, transparent);
+  --glass: color-mix(in srgb, var(--card) 88%, transparent);
+
+  --font-heading: "Archivo", Arial, sans-serif;
+  --font-body: "Archivo", Arial, sans-serif;
+  --heading-weight: 250;
+  --heading-tracking: 0.05em;
+  --heading-leading: 1;
+
+  --text-display: clamp(1.5rem, 7.6vw, 2.5rem);
+  --text-h1: clamp(1.75rem, 9vw, 2.75rem);
+  --text-h2: clamp(1.625rem, 8vw, 2.5rem);
+  --text-h3: clamp(1.25rem, 2.5vw, 2.625rem);
+  --text-body-lg: 0.75rem;
+  --text-body: 0.6875rem;
+  --text-small: 0.625rem;
+  --text-label: 0.5625rem;
+  --label-tracking: 0.3em;
+  --label-case: uppercase;
+  --lead-tracking: 0.18em;
+
+  --text-logo: 0.75rem;
+  --logo-tracking: 0.28em;
+  --text-stat: clamp(1.625rem, 2.6vw, 2.625rem);
+  --text-city: clamp(1rem, 1.6vw, 1.5rem);
+  --text-word: 18.5vw;
+  --text-wordmark: 9.3vw;
+  --text-pass: clamp(3rem, 5.4vw, 5.5rem);
+  --text-code: clamp(1.875rem, 3vw, 3rem);
+  --text-card-title: clamp(1.0625rem, 1.5vw, 1.5rem);
+  --text-card-title-lg: clamp(1.375rem, 2.2vw, 2.25rem);
+  --text-card-body: clamp(0.8125rem, 0.95vw, 0.9375rem);
+  --text-card-meta: clamp(0.6875rem, 0.8vw, 0.78125rem);
+  --text-chip: 0.75rem;
+  --text-support: 0.875rem;
+  --text-lead: clamp(1.125rem, 1.9vw, 1.75rem);
+  --text-link-lg: clamp(1.125rem, 1.8vw, 1.625rem);
+  --text-input: 0.9375rem;
+  --text-note: 0.8125rem;
+
+  --gutter: clamp(1.25rem, 8.33vw, 10rem);
+  --gutter-tight: clamp(1.25rem, 2.5vw, 2.25rem);
+  --max-w: 100vw;
+  --container: min(100% - 2 * var(--gutter), var(--max-w));
+  --section-space: clamp(4.5rem, 8.33vw, 9.5rem);
+  --gap: clamp(0.75rem, 1.39vw, 1.25rem);
+  --grid-columns: 12;
+
+  --radius: 0.375rem;
+  --radius-card: 1.375rem;
+  --radius-panel: 1.625rem;
+  --radius-button: 999px;
+  --radius-image: 1.375rem;
+
+  --ease-out: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+  --dur-fast: 0.3s;
+  --dur-base: 0.6s;
+  --dur-slow: 1.2s;
+  --reveal-distance: 0;
+
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --text-display: clamp(2.125rem, 5.4vw, 6rem);
+    --text-h1: clamp(1.875rem, 4.8vw, 5rem);
+    --text-h2: clamp(1.625rem, 3.6vw, 3.75rem);
+    --text-body-lg: clamp(0.75rem, 0.95vw, 0.9375rem);
+    --lead-tracking: 0.22em;
+    --text-logo: clamp(0.8125rem, 1.05vw, 1.0625rem);
+    --logo-tracking: 0.36em;
+    --text-support: clamp(0.9375rem, 1.15vw, 1.125rem);
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-deep: var(--deep);
+  --color-deep-foreground: var(--deep-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-night: var(--night);
+  --color-night-card: var(--night-card);
+  --color-soft: var(--soft);
+  --color-hairline: var(--hairline);
+
+  --font-sans: var(--font-body);
+
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 4px);
+  --radius-xl: calc(var(--radius) + 8px);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+    outline-color: color-mix(in srgb, var(--color-ring) 40%, transparent);
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-foreground);
+  }
+
+  html,
+  body {
+    margin: 0;
+    background: var(--night);
+    color: var(--deep-foreground);
+    font-family: var(--font-body);
+    font-variation-settings: "wdth" 125;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-weight: inherit;
+  }
+
+  [class*="--font-heading"] {
+    font-weight: var(--heading-weight);
+  }
+}
+
+@layer components {
+  .btn-primary {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 2.5rem;
+    padding: 0 1.375rem;
+    border-radius: var(--radius-button);
+    font-size: var(--text-small);
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--deep-foreground);
+    background:
+      radial-gradient(120% 140% at 20% 0%, color-mix(in srgb, var(--deep-foreground) 20%, transparent), transparent 60%),
+      color-mix(in srgb, var(--night) 30%, transparent);
+    -webkit-backdrop-filter: blur(14px) saturate(1.6) brightness(0.92);
+    backdrop-filter: blur(14px) saturate(1.6) brightness(0.92);
+    text-shadow: 0 1px 8px color-mix(in srgb, black 25%, transparent);
+    box-shadow:
+      inset 0 0 14px color-mix(in srgb, var(--deep-foreground) 8%, transparent),
+      0 10px 30px -8px color-mix(in srgb, black 35%, transparent),
+      0 2px 6px color-mix(in srgb, black 12%, transparent);
+    transition:
+      transform 0.5s var(--ease-out),
+      color 0.5s ease,
+      background-color 0.5s ease;
+  }
+
+  .btn-primary::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--deep-foreground) 85%, transparent) 0%,
+      color-mix(in srgb, var(--deep-foreground) 28%, transparent) 28%,
+      color-mix(in srgb, var(--deep-foreground) 6%, transparent) 55%,
+      color-mix(in srgb, var(--deep-foreground) 32%, transparent) 100%
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    pointer-events: none;
+  }
+
+  .btn-primary::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: linear-gradient(110deg, transparent 30%, color-mix(in srgb, var(--deep-foreground) 22%, transparent) 48%, transparent 66%);
+    background-size: 250% 100%;
+    background-position: 120% 0;
+    transition: background-position 0.9s var(--ease-out);
+    pointer-events: none;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-1px);
+  }
+
+  .btn-primary:hover::after {
+    background-position: -20% 0;
+  }
+
+  [data-tone="light"] .btn-primary {
+    color: var(--foreground);
+    background:
+      radial-gradient(120% 140% at 20% 0%, color-mix(in srgb, var(--card) 60%, transparent), transparent 60%),
+      color-mix(in srgb, var(--card) 35%, transparent);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 1.625rem;
+    border: 0;
+    border-radius: var(--radius-button);
+    font-size: var(--text-label);
+    letter-spacing: var(--label-tracking);
+    text-transform: uppercase;
+    background: var(--primary);
+    color: var(--primary-foreground);
+    cursor: pointer;
+    transition:
+      background-color var(--dur-fast),
+      opacity var(--dur-fast);
+  }
+
+  .btn-secondary:hover {
+    background: var(--accent);
+  }
+
+  .btn-secondary:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+
+  .btn-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.75rem 1.125rem;
+    border: 1px solid color-mix(in srgb, var(--deep-foreground) 40%, transparent);
+    border-radius: var(--radius-button);
+    font-size: var(--text-label);
+    letter-spacing: var(--label-tracking);
+    text-transform: uppercase;
+    color: var(--deep-foreground);
+    transition:
+      background-color 0.4s,
+      color 0.4s;
+  }
+
+  .btn-link:hover {
+    background: var(--deep-foreground);
+    color: var(--foreground);
+  }
+
+  /* Cellulaire : pas de flou derrière le bouton fixe « Prendre rendez-vous ».
+     Un flou sur un élément fixe doit être recalculé à chaque image pendant le
+     défilement ; on le remplace par un fond semi-opaque qui a le même look. */
+  .lite .btn-primary {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background:
+      radial-gradient(120% 140% at 20% 0%, color-mix(in srgb, var(--deep-foreground) 18%, transparent), transparent 60%),
+      color-mix(in srgb, var(--night) 78%, transparent);
+  }
+
+  .lite [data-tone="light"] .btn-primary {
+    background:
+      radial-gradient(120% 140% at 20% 0%, color-mix(in srgb, var(--card) 70%, transparent), transparent 60%),
+      color-mix(in srgb, var(--card) 86%, transparent);
+  }
+
+  [data-button="solid"] .btn-primary {
+    background: var(--accent);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .kit-card {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    border-radius: var(--radius-card);
+    background: var(--night-card);
+  }
+
+  [data-card="square"] .kit-card {
+    border-radius: var(--radius);
+  }
+
+  [data-pattern="none"] .kit-pattern {
+    display: none;
+  }
+
+  @keyframes aviation-drift {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes aviation-wheel {
+    0% {
+      opacity: 0;
+      transform: translateY(-1px);
+    }
+    40% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+  }
+
+  .aviation-drift {
+    animation: aviation-drift var(--run, 40s) linear infinite;
+  }
+
+  .aviation-wheel {
+    animation: aviation-wheel 1.6s ease-in-out infinite;
+  }
+
+  @keyframes partner-caption-in {
+    from {
+      opacity: 0;
+      transform: translateY(20%);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .partner-caption {
+    animation: partner-caption-in 0.6s var(--ease-out) both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary,
+  .btn-secondary,
+  .btn-link {
+    transition: none;
+  }
+
+  .aviation-drift,
+  .aviation-wheel,
+  .partner-caption {
+    animation: none;
+  }
+}

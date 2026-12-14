@@ -1,0 +1,8 @@
+# Cache navigateur (Cloudflare Pages).
+# Les fichiers de /assets ont un nom qui change à chaque build : on peut les garder 1 an.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Images optimisées : 30 jours.
+/media/*
+  Cache-Control: public, max-age=2592000
